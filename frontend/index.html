@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Stock Market Analyzer</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366f1",
+              secondary: "#14b8a6",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- AOS Animation Library -->
+    <link
+      href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+      body {
+        background: radial-gradient(circle at top left, #0f172a, #020617);
+      }
+      .glass {
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+    </style>
+  </head>
+
+  <body class="text-white font-sans">
+    <!-- Navbar -->
+    <nav
+      class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 py-4 glass"
+    >
+      <div class="flex items-center space-x-2">
+        <img src="assets/logo.svg" alt="Logo" class="h-8 w-8" />
+        <span class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400"
+          >AI Stock Analyzer</span
+        >
+      </div>
+      <div class="space-x-4 hidden md:flex">
+        <a href="#features" class="hover:text-secondary transition">Features</a>
+        <a href="#how" class="hover:text-secondary transition">How it Works</a>
+        <a href="#contact" class="hover:text-secondary transition">Contact</a>
+      </div>
+      <div class="space-x-3">
+        <a
+          href="login.html"
+          class="px-4 py-2 rounded-lg bg-transparent border border-primary hover:bg-primary transition"
+          >Login</a
+        >
+        <a
+          href="register.html"
+          class="px-4 py-2 rounded-lg bg-primary hover:bg-indigo-600 transition"
+          >Register</a
+        >
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      class="min-h-screen flex flex-col justify-center items-center text-center px-6"
+    >
+      <h1
+        data-aos="fade-up"
+        class="text-5xl md:text-6xl font-extrabold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400"
+      >
+        Predict. Analyze. Invest Smarter.
+      </h1>
+      <p
+        data-aos="fade-up"
+        data-aos-delay="100"
+        class="max-w-2xl text-gray-300 mb-8"
+      >
+        Harness the power of Artificial Intelligence to forecast stock market
+        prices and analyze real-time trends — all in one platform.
+      </p>
+      <div data-aos="fade-up" data-aos-delay="200" class="flex space-x-4">
+        <a
+          href="register.html"
+          class="px-6 py-3 rounded-xl bg-primary hover:bg-indigo-600 transition font-semibold"
+          >Get Started</a
+        >
+        <a
+          href="login.html"
+          class="px-6 py-3 rounded-xl border border-gray-500 hover:bg-gray-800 transition"
+          >Login</a
+        >
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section
+      id="features"
+      class="py-20 px-6 md:px-20 bg-[#0f172a] text-center"
+    >
+      <h2
+        data-aos="fade-up"
+        class="text-3xl md:text-4xl font-bold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400"
+      >
+        Key Features
+      </h2>
+      <div
+        class="grid grid-cols-1 md:grid-cols-3 gap-8"
+        data-aos="fade-up"
+        data-aos-delay="100"
+      >
+        <div class="glass p-8 rounded-2xl">
+          <h3 class="text-xl font-semibold mb-2">AI Price Prediction</h3>
+          <p class="text-gray-400">
+            Get next-day or trend-based stock predictions powered by machine
+            learning models.
+          </p>
+        </div>
+        <div class="glass p-8 rounded-2xl">
+          <h3 class="text-xl font-semibold mb-2">Smart Analytics</h3>
+          <p class="text-gray-400">
+            Analyze charts, portfolio risks, and gain insights into your
+            investments with ease.
+          </p>
+        </div>
+        <div class="glass p-8 rounded-2xl">
+          <h3 class="text-xl font-semibold mb-2">Real-Time Data</h3>
+          <p class="text-gray-400">
+            Get live market feeds and visualize trends with dynamic interactive
+            charts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-gray-400 bg-[#020617]">
+      © 2025 AI Stock Analyzer. Built with ❤️ using Tailwind CSS.
+    </footer>
+
+    <script>
+      AOS.init({ duration: 1000, once: true });
+    </script>
+    <script src="assets/js/animations.js"></script>
+
+  </body>
+</html>

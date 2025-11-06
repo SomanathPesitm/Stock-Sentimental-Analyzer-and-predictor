@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | AI Stock Analyzer</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366f1",
+              secondary: "#14b8a6",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- AOS Animation Library -->
+    <link
+      href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+      body {
+        background: radial-gradient(circle at top left, #0f172a, #020617);
+      }
+      .glass {
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+    </style>
+  </head>
+
+  <body class="text-white font-sans min-h-screen flex flex-col items-center justify-center px-4">
+    <!-- Logo / Header -->
+    <div class="absolute top-6 left-6 flex items-center space-x-2">
+      <img src="assets/logo.svg" alt="Logo" class="h-8 w-8" />
+      <span class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+        AI Stock Analyzer
+      </span>
+    </div>
+
+    <!-- Login Card -->
+    <div
+      data-aos="fade-up"
+      class="glass p-8 rounded-2xl shadow-xl w-full max-w-md mt-16"
+    >
+      <h2
+        class="text-3xl font-bold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400"
+      >
+        Welcome Back 👋
+      </h2>
+
+      <!-- Form -->
+      <form class="space-y-5">
+        <div>
+          <label class="block mb-2 text-sm text-gray-300">Email Address</label>
+          <input
+            type="email"
+            placeholder="you@example.com"
+            class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary transition"
+            required
+          />
+        </div>
+        <div>
+          <label class="block mb-2 text-sm text-gray-300">Password</label>
+          <input
+            type="password"
+            placeholder="********"
+            class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary transition"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 mt-2 bg-primary hover:bg-indigo-600 rounded-lg font-semibold transition"
+        >
+          Login
+        </button>
+      </form>
+
+      <!-- OR Divider -->
+      <div class="my-6 flex items-center justify-center">
+        <span class="h-px w-1/4 bg-gray-700"></span>
+        <span class="text-gray-400 text-sm mx-3">OR</span>
+        <span class="h-px w-1/4 bg-gray-700"></span>
+      </div>
+
+      <!-- Google Sign-In Button -->
+      <button
+        class="w-full flex items-center justify-center gap-3 py-3 border border-gray-600 hover:bg-gray-800 rounded-lg transition"
+        onclick="loginWithGoogle()"
+      >
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="h-5 w-5" />
+        <span class="font-medium">Login with Google</span>
+      </button>
+
+      <!-- Register Redirect -->
+      <p class="text-gray-400 text-sm text-center mt-6">
+        Don’t have an account?
+        <a href="register.html" class="text-secondary hover:underline">Register here</a>
+      </p>
+    </div>
+
+    <!-- Back to Home -->
+    <a
+      href="index.html"
+      class="absolute top-6 right-6 text-gray-400 hover:text-secondary transition"
+      >← Back to Home</a
+    >
+
+    <script>
+      AOS.init({ duration: 1000, once: true });
+
+      function loginWithGoogle() {
+        alert("Google login will be connected via Supabase in backend phase.");
+      }
+    </script>
+    <script src="assets/js/animations.js"></script>
+
+  </body>
+</html>
