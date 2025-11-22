@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics | AI Stock Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+      body { background: radial-gradient(circle at top left, #0f172a, #020617); }
+      .glass { backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+    </style>
+  </head>
+  <body class="text-white font-sans min-h-screen flex flex-col">
+    <nav class="w-full glass fixed top-0 left-0 flex justify-between items-center px-6 py-4 z-50">
+      <div class="flex items-center space-x-2">
+        <img src="assets/logo.svg" alt="Logo" class="h-8 w-8" />
+        <span class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">AI Stock Analyzer</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="dashboard.html" class="px-3 py-2 rounded-lg border border-gray-700 hover:bg-gray-800 transition">Dashboard</a>
+        <button onclick="logoutUser()" class="px-4 py-2 rounded-lg bg-primary hover:bg-indigo-600 transition font-semibold">Logout</button>
+      </div>
+    </nav>
+
+    <aside class="hidden md:flex flex-col glass w-64 h-screen fixed top-0 left-0 pt-24 px-6 space-y-4">
+      <a href="dashboard.html" class="text-gray-300 hover:text-secondary transition">📊 Dashboard</a>
+      <a href="predictions.html" class="text-gray-300 hover:text-secondary transition">💹 Predictions</a>
+      <a href="analytics.html" class="text-secondary font-semibold transition">📈 Analytics</a>
+      <a href="portfolio.html" class="text-gray-300 hover:text-secondary transition">💼 Portfolio</a>
+      <a href="settings.html" class="text-gray-300 hover:text-secondary transition">⚙️ Settings</a>
+    </aside>
+
+    <main class="flex-1 md:ml-64 mt-24 px-6 md:px-12 space-y-10 pb-20">
+      <section data-aos="fade-up" class="text-center">
+        <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Analytics</h1>
+        <p class="text-gray-400 mt-2">Compute RSI, EMA, and MACD for any symbol.</p>
+      </section>
+
+      <section data-aos="fade-up" class="glass p-6 rounded-2xl">
+        <form id="analytics-form" class="flex flex-col md:flex-row gap-4 items-center">
+          <input id="analytics-input" type="text" placeholder="Enter stock symbol (e.g., AAPL, RELIANCE)" class="flex-1 px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary transition" required />
+          <button type="submit" class="px-6 py-3 bg-primary hover:bg-indigo-600 rounded-lg font-semibold transition">Analyze</button>
+        </form>
+        <p id="analytics-error" class="text-red-400 text-sm mt-3 hidden"></p>
+      </section>
+
+      <section data-aos="fade-up" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="text-gray-300 mb-2">RSI (14)</h3>
+          <p id="rsi-value" class="text-3xl font-bold">--</p>
+        </div>
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="text-gray-300 mb-2">EMA (20)</h3>
+          <p id="ema-value" class="text-3xl font-bold">--</p>
+        </div>
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="text-gray-300 mb-2">MACD (12,26,9)</h3>
+          <p id="macd-value" class="text-3xl font-bold">--</p>
+        </div>
+      </section>
+
+      <section data-aos="fade-up" class="glass p-6 rounded-2xl">
+        <h2 class="text-2xl font-semibold mb-4">Details</h2>
+        <div id="analytics-details" class="text-gray-300 text-sm space-y-2"></div>
+      </section>
+    </main>
+
+    <footer class="w-full text-center text-gray-400 py-6 mt-auto bg-[#020617]">2025 AI Stock Analyzer.</footer>
+
+    <script>
+      AOS.init({ duration: 1000, once: true });
+    </script>
+    <script type="module">
+      import { supabase } from "./assets/js/supabaseConfig.js";
+      (async () => {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) { window.location.href = "login.html"; return; }
+        window.logoutUser = async () => { await supabase.auth.signOut(); window.location.href = "index.html"; };
+      })();
+    </script>
+    <script type="module" src="assets/js/analytics.js?v=1"></script>
+  </body>
+</html>

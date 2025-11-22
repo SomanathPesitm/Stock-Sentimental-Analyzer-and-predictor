@@ -76,10 +76,10 @@
       class="hidden md:flex flex-col glass w-64 h-screen fixed top-0 left-0 pt-24 px-6 space-y-4"
     >
       <a href="#" class="text-gray-300 hover:text-secondary transition">📊 Dashboard</a>
-      <a href="#" class="text-gray-300 hover:text-secondary transition">💹 Predictions</a>
-      <a href="#" class="text-gray-300 hover:text-secondary transition">📈 Analytics</a>
-      <a href="#" class="text-gray-300 hover:text-secondary transition">💼 Portfolio</a>
-      <a href="#" class="text-gray-300 hover:text-secondary transition">⚙️ Settings</a>
+      <a href="predictions.html" class="text-gray-300 hover:text-secondary transition">💹 Predictions</a>
+      <a href="analytics.html" class="text-gray-300 hover:text-secondary transition">📈 Analytics</a>
+      <a href="portfolio.html" class="text-gray-300 hover:text-secondary transition">💼 Portfolio</a>
+      <a href="settings.html" class="text-gray-300 hover:text-secondary transition">⚙️ Settings</a>
     </aside>
 
     <!-- Main Content -->
@@ -96,6 +96,26 @@
         </p>
       </section>
 
+      <!-- Search Section -->
+      <section data-aos="fade-up" class="glass p-6 rounded-2xl">
+        <form id="stock-search-form" class="flex flex-col md:flex-row gap-4 items-center">
+          <input
+            id="stock-input"
+            type="text"
+            placeholder="Enter stock symbol (e.g., AAPL)"
+            class="flex-1 px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary transition"
+            required
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 bg-primary hover:bg-indigo-600 rounded-lg font-semibold transition"
+          >
+            Analyze
+          </button>
+        </form>
+        <p id="search-error" class="text-red-400 text-sm mt-3 hidden"></p>
+      </section>
+
       <!-- Stats Cards -->
       <section
         data-aos="fade-up"
@@ -104,56 +124,72 @@
       >
         <div class="glass p-6 rounded-2xl">
           <h3 class="text-gray-300 mb-2">Today's Prediction</h3>
-          <p class="text-3xl font-bold text-green-400">+3.45%</p>
+          <p class="text-3xl font-bold text-green-400" id="pred-value">+3.45%</p>
           <span class="text-sm text-gray-400">Expected Market Gain</span>
         </div>
 
         <div class="glass p-6 rounded-2xl">
           <h3 class="text-gray-300 mb-2">Volatility Index</h3>
-          <p class="text-3xl font-bold text-yellow-400">Moderate</p>
+          <p class="text-3xl font-bold text-yellow-400" id="volatility-text">Moderate</p>
           <span class="text-sm text-gray-400">AI Risk Assessment</span>
         </div>
 
         <div class="glass p-6 rounded-2xl">
           <h3 class="text-gray-300 mb-2">Top Gaining Stock</h3>
-          <p class="text-3xl font-bold text-cyan-400">AAPL</p>
-          <span class="text-sm text-gray-400">+4.12% Today</span>
+          <p class="text-3xl font-bold text-cyan-400" id="topgainer-symbol">AAPL</p>
+          <span class="text-sm text-gray-400" id="topgainer-change">+4.12% Today</span>
         </div>
       </section>
 
-      <!-- Chart Placeholder -->
-      <section
-        data-aos="fade-up"
-        data-aos-delay="200"
-        class="glass p-8 rounded-2xl"
-      >
-        <h2 class="text-2xl font-semibold mb-4">Stock Performance Overview</h2>
-        <div
-          class="bg-gray-800 rounded-xl h-64 flex items-center justify-center text-gray-500"
-        >
-          📈 Chart will appear here (to be integrated later)
+      <!-- Chart Section -->
+      <section data-aos="fade-up" data-aos-delay="200" class="glass p-8 rounded-2xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+          <h2 class="text-2xl font-semibold">Stock Performance Overview</h2>
+          <div class="flex gap-2 items-center" id="timeframe-group">
+            <button class="tf-btn px-3 py-1 rounded-lg bg-gray-700 hover:bg-gray-600 text-sm" data-tf="1M">1M</button>
+            <button class="tf-btn px-3 py-1 rounded-lg bg-gray-700 hover:bg-gray-600 text-sm" data-tf="6M">6M</button>
+            <button class="tf-btn px-3 py-1 rounded-lg bg-gray-700 hover:bg-gray-600 text-sm" data-tf="1Y">1Y</button>
+            <button class="tf-btn px-3 py-1 rounded-lg bg-gray-700 hover:bg-gray-600 text-sm" data-tf="5Y">5Y</button>
+            <button class="tf-btn px-3 py-1 rounded-lg bg-gray-700 hover:bg-gray-600 text-sm" data-tf="MAX">Max</button>
+            <span class="mx-2 h-5 w-px bg-gray-700 hidden md:inline-block"></span>
+            <label class="hidden md:flex items-center gap-1 text-sm">
+              <input id="ema20-toggle" type="checkbox" class="accent-indigo-500" checked /> EMA20
+            </label>
+            <label class="hidden md:flex items-center gap-1 text-sm">
+              <input id="ema50-toggle" type="checkbox" class="accent-indigo-500" /> EMA50
+            </label>
+          </div>
+        </div>
+        <div id="chart-container" class="bg-gray-800 rounded-xl h-96"></div>
+        <div class="flex items-center justify-between mt-3">
+          <div class="text-sm text-gray-400">RSI(14)</div>
+          <label class="flex items-center gap-2 text-sm">
+            <input id="rsi-toggle" type="checkbox" class="accent-indigo-500" checked />
+            <span>Show RSI</span>
+          </label>
+        </div>
+        <div id="rsi-container" class="bg-gray-800 rounded-xl h-24 mt-2"></div>
+      </section>
+
+      <!-- Indicators & Recommendation -->
+      <section data-aos="fade-up" data-aos-delay="300" class="glass p-8 rounded-2xl">
+        <h2 class="text-2xl font-semibold mb-4">Indicators & Recommendation</h2>
+        <div id="indicators" class="text-gray-300">
+          <p class="text-gray-400">Run an analysis to see indicators and a basic recommendation.</p>
         </div>
       </section>
 
-      <!-- AI Insights -->
-      <section
-        data-aos="fade-up"
-        data-aos-delay="300"
-        class="glass p-8 rounded-2xl"
-      >
-        <h2 class="text-2xl font-semibold mb-4">AI Insights</h2>
-        <ul class="space-y-3 text-gray-300">
-          <li>🔹 AI predicts potential growth in the Tech sector this week.</li>
-          <li>🔹 High volatility expected in cryptocurrency-related stocks.</li>
-          <li>🔹 AI recommends cautious trading until Q3 financial reports.</li>
-        </ul>
+      <!-- News Section -->
+      <section data-aos="fade-up" data-aos-delay="350" class="glass p-8 rounded-2xl">
+        <h2 class="text-2xl font-semibold mb-4">Latest News</h2>
+        <div id="news-list" class="space-y-4"></div>
       </section>
     </main>
 
     <footer
       class="w-full text-center text-gray-400 py-6 mt-auto bg-[#020617]"
     >
-      © 2025 AI Stock Analyzer. Built with ❤️ using Tailwind CSS.
+      2025 AI Stock Analyzer. Built with ❤️ using Tailwind CSS.
     </footer>
 
     <script>
@@ -162,13 +198,26 @@
       function toggleDarkMode() {
         document.documentElement.classList.toggle("dark");
       }
-
-      function logoutUser() {
-        alert("Logout functionality will connect to Supabase in backend phase.");
-        window.location.href = "index.html";
-      }
     </script>
-    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/animation.js"></script>
+    <script type="module">
+      import { supabase } from "./assets/js/supabaseConfig.js";
+      (async () => {
+        // Auth guard: redirect to login if no active session
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) {
+          window.location.href = "login.html";
+          return;
+        }
+        // Expose logout function for navbar button
+        window.logoutUser = async () => {
+          await supabase.auth.signOut();
+          window.location.href = "index.html";
+        };
+      })();
+    </script>
     <script src="assets/js/dashboard.js"></script>
+    <!-- Market logic (cache-busted) -->
+    <script type="module" src="assets/js/market.js?v=9"></script>
   </body>
 </html>
